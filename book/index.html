@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Practise Hours · Volume 1</title>
+<meta name="description" content="Practise Hours — an open studio in Dubai and London. Volume 1: every session so far, as a book.">
+<meta name="theme-color" content="#3d3ff2">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cobalt:#3d3ff2;--cobalt-d:#2523c4;--ink:#0e0e12;--paper:#faf8f1;--yellow:#f5d928;--red:#e8432f}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--cobalt-d);color:#fff;font-family:'Space Grotesk',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;touch-action:none}
+.bg{position:fixed;inset:0;background:
+  radial-gradient(ellipse 70% 55% at 50% 46%,#5658ff 0%,#3d3ff2 42%,#2c2bd0 72%,#1d1b97 100%)}
+.bg::after{content:'';position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+header{position:fixed;top:0;left:0;right:0;padding:calc(18px + env(safe-area-inset-top)) 22px 0;text-align:center;pointer-events:none;z-index:5}
+header h1{font-family:'Bagel Fat One',cursive;font-weight:400;font-size:clamp(30px,5.2vw,56px);letter-spacing:-.01em;line-height:1}
+header h1 i{color:var(--yellow);font-style:normal}
+.vol{display:inline-block;margin-top:12px;font:700 11px 'Space Grotesk';letter-spacing:.32em;text-transform:uppercase;background:#fff;color:var(--cobalt);padding:7px 12px 6px 14px}
+nav.tabs{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:5;pointer-events:none}
+nav.tabs .row{display:flex;gap:6px;padding:6px;background:rgba(14,14,18,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;pointer-events:auto;max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
+nav.tabs .row::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;border:0;background:transparent;color:#fff;font:700 12px 'Space Grotesk';letter-spacing:.06em;padding:9px 12px;border-radius:999px;cursor:pointer;opacity:.75;transition:background .2s,color .2s,opacity .2s}
+nav.tabs button:hover{opacity:1}
+nav.tabs button.on{background:#fff;color:var(--cobalt);opacity:1}
+.arrows{position:fixed;top:50%;left:0;right:0;display:flex;justify-content:space-between;padding:0 14px;pointer-events:none;z-index:4;transform:translateY(-50%)}
+.arrows button{pointer-events:auto;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .2s,opacity .3s}
+.arrows button:hover{background:rgba(255,255,255,.28)}
+.arrows button[disabled]{opacity:0;pointer-events:none}
+@media (max-width:700px){.arrows{display:none}}
+.hint{position:fixed;left:0;right:0;bottom:calc(118px + env(safe-area-inset-bottom));text-align:center;font:500 12px 'Space Grotesk';letter-spacing:.18em;text-transform:uppercase;opacity:.7;pointer-events:none;z-index:4;transition:opacity .6s}
+.hint.off{opacity:0}
+footer{position:fixed;left:0;right:0;bottom:0;padding:0 16px calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;z-index:5;font:500 11px 'Space Grotesk';letter-spacing:.08em}
+footer a{color:#fff;opacity:.6;text-decoration:none}
+footer a:hover{opacity:1}
+footer .classic{opacity:.9;border-bottom:1px solid rgba(255,255,255,.5)}
+.loader{position:fixed;inset:0;display:grid;place-items:center;z-index:20;background:transparent;transition:opacity .6s}
+.loader.done{opacity:0;pointer-events:none}
+.loader div{font:700 12px 'Space Grotesk';letter-spacing:.3em;text-transform:uppercase;text-align:center}
+.loader b{display:block;font:400 44px 'Bagel Fat One';letter-spacing:0;margin-bottom:10px}
+.modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:rgba(8,8,30,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .35s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal .inner{display:flex;flex-direction:column;gap:12px;transform:scale(.94);transition:transform .45s cubic-bezier(.2,.9,.2,1)}
+.modal.open .inner{transform:scale(1)}
+.modal .frame{position:relative;width:min(92vw,calc((100dvh - 150px) * var(--ar,1.777)));aspect-ratio:var(--ar,1.777);background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.modal video,.modal iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.modal .bar{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.modal .bar b{font:400 26px 'Bagel Fat One'}
+.modal .bar span{display:block;font:700 10px 'Space Grotesk';letter-spacing:.24em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
+.modal .x{border:0;background:#fff;color:var(--ink);font:700 11px 'Space Grotesk';letter-spacing:.18em;text-transform:uppercase;padding:10px 14px;cursor:pointer}
+.nogl{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:30px;z-index:40}
+.nogl.on{display:grid}
+.nogl a{color:var(--yellow)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div class="bg"></div>
+<canvas id="gl" tabindex="0" aria-label="Practise Hours Volume 1 — a book of every session. Use the arrow keys or the session tabs to turn pages."></canvas>
+
+<header>
+  <h1>Practise Hours<i>.</i></h1>
+  <div class="vol">Volume 1</div>
+</header>
+
+<div class="arrows"><button id="prev" aria-label="Previous page">←</button><button id="next" aria-label="Next page">→</button></div>
+<div class="hint" id="hint">Tap the book to open</div>
+<nav class="tabs" aria-label="Sessions"><div class="row" id="tabs"></div></nav>
+<footer>
+  <a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#data">Data protection</a><a href="#contact">Contact</a>
+  <a class="classic" href="/">Classic site →</a>
+</footer>
+
+<div class="loader" id="loader"><div><b>Volume 1</b><span id="lp">Loading 0%</span></div></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video">
+  <div class="inner">
+    <div class="bar"><div><span id="mSub"></span><b id="mTitle"></b></div><button class="x" id="mClose">Close ✕</button></div>
+    <div class="frame" id="frame"><div id="mBody"></div></div>
+  </div>
+</div>
+
+<div class="nogl" id="nogl"><div><p style="font:400 34px 'Bagel Fat One';margin-bottom:12px">Volume 1</p><p>This version needs 3D graphics, which your browser has turned off.<br><a href="/">Open the classic site →</a></p></div></div>
+
+<!-- Text version of the book for search engines and screen readers -->
+<div class="sr" id="srText">
+  <h2>Practise Hours — Volume 1</h2>
+  <p>An open studio. Models, photographers, filmmakers and stylists in one room, shooting with no client brief. Free monthly sessions in Dubai and London.</p>
+  <ol><li>1.1 First Edition</li><li>1.2 Analog the Room</li><li>1.3 Studio Society</li><li>1.4 Playing Outside × MarkMakerz, 25 Jul 2026</li><li>1.5 H5 Lab</li><li>1.6 Cà-Phin, JLT, 28 Sep 2026 — recap film</li><li>1.7 Fashion Rerun, Al Quoz, 30 Oct 2026 — “The Fit”</li><li>1.8 Y2K Soundboy, Analog The Room, 29 Nov 2026</li><li>1.9 LVLS, Al Quoz, Sun 27 Dec 2026, 3–6pm (next)</li></ol>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* ── BOOK CONTENT ─────────────────────────────────────────── */
+const PAGE_COUNT = 20;                      // p00 … p19 (front & back of 10 leaves)
+const LEAVES = PAGE_COUNT / 2;
+const PAGE_URL = i => `pages/p${String(i).padStart(2, '0')}.jpg`;
+// spread index = number of leaves turned. 0 = closed (cover), LEAVES = back cover
+const TABS = [
+  { label: 'Cover', at: 0 }, { label: 'About', at: 1 },
+  { label: '1.1', at: 2 }, { label: '1.2', at: 3 }, { label: '1.3', at: 4 }, { label: '1.4', at: 5 },
+  { label: '1.5', at: 6 }, { label: '1.6', at: 7 }, { label: '1.7', at: 8 }, { label: '1.8 · 1.9', at: 9 },
+];
+// discs live on the right-hand page of a spread (= front of leaf `leaf`)
+const DISCS = [
+  { leaf: 7, img: 'media/cd-1-6.png', title: 'The 1.6 film', sub: 'Session 1.6 · Cà-Phin, JLT', ar: 688 / 576,
+    html: () => `<video src="media/s16-recap.mp4" controls autoplay playsinline></video>` },
+  { leaf: 8, img: 'media/cd-1-7.png', title: '“The Fit”', sub: 'Session 1.7 · Fashion Rerun, Al Quoz', ar: 16 / 9,
+    html: () => `<iframe src="https://drive.google.com/file/d/19g9iBjzyzLc7SdZEi2uuoxskqbTsS_QJ/preview" allow="autoplay; fullscreen"></iframe>` },
+];
+
+/* ── SETUP ────────────────────────────────────────────────── */
+const canvas = document.getElementById('gl');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+catch (e) { document.getElementById('nogl').classList.add('on'); document.getElementById('loader').classList.add('done'); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb8b8e8, 2.1));
+const key = new THREE.DirectionalLight(0xffffff, 1.25); key.position.set(-1.2, 1.6, 3); scene.add(key);
+
+const W = 1, H = 1.32, SEG = 30;
+const BASE = 0.34, FAN = 0.045, FANMAX = 9;
+const book = new THREE.Group(); scene.add(book);
+const tilt = new THREE.Group(); book.add(tilt);
+
+// soft floor shadow
+const shCan = document.createElement('canvas'); shCan.width = shCan.height = 256;
+{ const g = shCan.getContext('2d'); const r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  r.addColorStop(0, 'rgba(8,6,60,.55)'); r.addColorStop(.55, 'rgba(8,6,60,.18)'); r.addColorStop(1, 'rgba(8,6,60,0)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256); }
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shCan), transparent: true, depthWrite: false }));
+shadow.rotation.x = -Math.PI / 2; shadow.position.y = -H / 2 - 0.06; shadow.scale.set(2.6, 0.55, 1); scene.add(shadow);
+
+// spine (visible when closed)
+const spine = new THREE.Mesh(new THREE.BoxGeometry(0.035, H + 0.012, LEAVES * 0.006 + 0.012), new THREE.MeshLambertMaterial({ color: 0x2f31d8 }));
+spine.position.set(-0.012, 0, -LEAVES * 0.003); tilt.add(spine);
+
+/* ── TEXTURES ─────────────────────────────────────────────── */
+const manager = new THREE.LoadingManager();
+const loader = new THREE.TextureLoader(manager);
+const maxAniso = renderer.capabilities.getMaxAnisotropy();
+const tex = i => { const t = loader.load(PAGE_URL(i)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, maxAniso); return t; };
+manager.onProgress = (u, a, b) => { document.getElementById('lp').textContent = `Loading ${Math.round(a / b * 100)}%`; };
+manager.onLoad = () => { document.getElementById('loader').classList.add('done'); };
+
+/* ── LEAVES ───────────────────────────────────────────────── */
+const leaves = [];
+for (let i = 0; i < LEAVES; i++) {
+  const geo = new THREE.PlaneGeometry(W, H, SEG, 1);
+  const front = tex(i * 2), back = tex(i * 2 + 1);
+  back.wrapS = THREE.RepeatWrapping; back.repeat.x = -1;            // read the back the right way round
+  const mf = new THREE.MeshLambertMaterial({ map: front, side: THREE.FrontSide });
+  const mb = new THREE.MeshLambertMaterial({ map: back, side: THREE.BackSide });
+  const g = new THREE.Group();
+  const a = new THREE.Mesh(geo, mf), b = new THREE.Mesh(geo, mb);
+  a.userData.leaf = b.userData.leaf = i;
+  g.add(a, b); tilt.add(g);
+  leaves.push({ i, geo, g, theta: 0, target: 0, z: 0, zTarget: 0, dir: 1, wait: 0, drag: null, cols: new Float32Array((SEG + 1) * 3) });
+}
+
+let spread = 0;                                    // leaves turned
+function restTheta(i, s) {
+  if (s === 0 || s === LEAVES) return i < s ? Math.PI : 0;     // closed at front / back
+  if (i < s) { const k = s - 1 - i; return Math.PI - BASE + FAN * Math.min(k, FANMAX) + 0.004 * Math.max(0, k - FANMAX); }
+  const k = i - s; return BASE - FAN * Math.min(k, FANMAX) - 0.004 * Math.max(0, k - FANMAX);
+}
+function restZ(i, s) { const k = i < s ? s - 1 - i : i - s; return -k * 0.006; }
+
+function layoutLeaf(L) {
+  const pos = L.geo.attributes.position;
+  const u = THREE.MathUtils.clamp(L.theta / Math.PI, 0, 1);
+  const curl = 0.95 * Math.sin(Math.PI * u) * L.dir;
+  const ds = W / SEG;
+  let x = 0, z = L.z, s = 0;
+  const cols = L.cols;
+  for (let j = 0; j <= SEG; j++) {
+    const t = s / W;
+    const phi = L.theta - curl * Math.pow(t, 1.7);
+    cols[j * 3] = x; cols[j * 3 + 1] = z; cols[j * 3 + 2] = phi;
+    x += Math.cos(phi) * ds; z += Math.sin(phi) * ds; s += ds;
+  }
+  // PlaneGeometry(W,H,SEG,1): row 0 (top, y=+H/2) indices 0..SEG, row 1 (bottom) SEG+1..2SEG+1
+  for (let r = 0; r < 2; r++) for (let j = 0; j <= SEG; j++) {
+    const v = r * (SEG + 1) + j;
+    pos.setX(v, cols[j * 3]); pos.setZ(v, cols[j * 3 + 1]);
+  }
+  pos.needsUpdate = true; L.geo.computeVertexNormals(); L.geo.computeBoundingSphere();
+}
+// point + angle on a leaf at fraction f along its width
+function onLeaf(L, f) {
+  const j = Math.min(SEG - 1, Math.floor(f * SEG)), k = f * SEG - j, c = L.cols;
+  return { x: c[j * 3] + (c[j * 3 + 3] - c[j * 3]) * k, z: c[j * 3 + 1] + (c[j * 3 + 4] - c[j * 3 + 1]) * k, phi: c[j * 3 + 2] };
+}
+
+function setTargets(stagger) {
+  leaves.forEach(L => {
+    const nt = restTheta(L.i, spread);
+    if (Math.abs(nt - L.target) > 0.5 && stagger) {
+      // cascade: leaves nearer the current spread move first
+      L.wait = stagger * Math.abs((nt > L.target ? L.i : LEAVES - L.i) - (nt > L.target ? 0 : 0)) * 0;
+    }
+    L.target = nt; L.zTarget = restZ(L.i, spread);
+  });
+  if (stagger) {
+    const moving = leaves.filter(L => Math.abs(L.target - L.theta) > 0.5);
+    const fwd = moving.length && moving[0].target > moving[0].theta;
+    moving.sort((a, b) => fwd ? a.i - b.i : b.i - a.i).forEach((L, n) => L.wait = n * 0.07);
+  }
+}
+
+/* ── DISCS ────────────────────────────────────────────────── */
+const discs = DISCS.map(d => {
+  const t = loader.load(d.img); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, maxAniso);
+  const R = 0.27;
+  const cyl = new THREE.CylinderGeometry(R, R, 0.008, 96, 1);
+  const cap = new THREE.MeshLambertMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide });
+  const rim = new THREE.MeshLambertMaterial({ color: 0xd9dde8 });
+  const mesh = new THREE.Mesh(cyl, [rim, cap, cap]);
+  mesh.rotation.x = Math.PI / 2;
+  const spin = new THREE.Group(); spin.add(mesh);
+  const outer = new THREE.Group(); outer.add(spin);
+  scene.add(outer);
+  mesh.userData.disc = d;
+  return Object.assign(d, { mesh, spin, outer, out: 0, outTarget: 0, spinV: 0.35, pop: 0 });
+});
+const FX = 470 / 900, FY = 0.5 - 520 / 1188;   // disc sits peeking out of the sleeve on the page
+
+/* ── CAMERA FIT ───────────────────────────────────────────── */
+let fitDist = 4, fitClosed = 3, lookY = 0;
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  const top = w < 700 ? 118 : 140, bottom = w < 700 ? 150 : 150;
+  const usable = Math.max(0.35, (h - top - bottom) / h);
+  const tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const needH = (H * 1.08) / usable, needW = 2 * W * Math.cos(BASE) * (w < 700 ? 1.06 : 1.12);
+  fitDist = Math.max(needH / (2 * tanH), needW / (2 * tanH * camera.aspect));
+  fitClosed = Math.max((H * 1.2) / usable / (2 * tanH), (W * 1.45) / (2 * tanH * camera.aspect));
+  const visH = 2 * tanH * fitDist;
+  lookY = ((bottom - top) / 2 / h) * visH;     // shift so the book centres in the free space
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+/* ── UI ───────────────────────────────────────────────────── */
+const tabsEl = document.getElementById('tabs');
+TABS.forEach(t => { const b = document.createElement('button'); b.textContent = t.label; b.onclick = () => go(t.at); tabsEl.appendChild(b); t.el = b; });
+const hint = document.getElementById('hint');
+function syncUI() {
+  let cur = TABS[0]; TABS.forEach(t => { if (spread >= t.at) cur = t; });
+  TABS.forEach(t => t.el.classList.toggle('on', t === cur));
+  cur.el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  document.getElementById('prev').disabled = spread === 0;
+  document.getElementById('next').disabled = spread === LEAVES;
+  if (spread > 0) hint.textContent = 'Swipe or tap the edges to turn';
+  if (spread > 1) hint.classList.add('off');
+}
+function go(n) {
+  n = THREE.MathUtils.clamp(n, 0, LEAVES);
+  if (n === spread) return;
+  const jump = Math.abs(n - spread) > 1;
+  spread = n; setTargets(jump); syncUI();
+}
+document.getElementById('prev').onclick = () => go(spread - 1);
+document.getElementById('next').onclick = () => go(spread + 1);
+addEventListener('keydown', e => {
+  if (modal.classList.contains('open')) { if (e.key === 'Escape') closeModal(); return; }
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(spread + 1); }
+  if (e.key === 'ArrowLeft') go(spread - 1);
+  if (e.key === 'Home') go(0); if (e.key === 'End') go(LEAVES);
+});
+let wheelLock = 0;
+addEventListener('wheel', e => {
+  if (modal.classList.contains('open')) return;
+  const now = performance.now(); if (now < wheelLock) return;
+  const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  if (Math.abs(d) < 12) return;
+  wheelLock = now + 520; go(spread + (d > 0 ? 1 : -1));
+}, { passive: true });
+
+/* ── POINTER: drag to turn, tap to open / turn / play ─────── */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let pd = null, mouse = { x: 0, y: 0 };
+canvas.addEventListener('pointerdown', e => {
+  canvas.setPointerCapture(e.pointerId);
+  pd = { x: e.clientX, y: e.clientY, t: performance.now(), dragging: false, leaf: null };
+});
+canvas.addEventListener('pointermove', e => {
+  mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1;
+  if (!pd) return;
+  const dx = e.clientX - pd.x;
+  if (!pd.dragging && Math.abs(dx) > 10) {
+    const fwd = dx < 0;
+    const idx = fwd ? spread : spread - 1;
+    if (idx < 0 || idx >= LEAVES) return;
+    pd.dragging = true; pd.fwd = fwd; pd.leaf = leaves[idx];
+    pd.from = restTheta(idx, spread); pd.to = restTheta(idx, spread + (fwd ? 1 : -1));
+  }
+  if (pd.dragging) {
+    const p = THREE.MathUtils.clamp(Math.abs(dx) / (Math.min(innerWidth, 900) * 0.55), 0, 1);
+    pd.p = p; pd.leaf.drag = pd.from + (pd.to - pd.from) * p;
+  }
+});
+canvas.addEventListener('pointerup', e => {
+  if (!pd) return;
+  const dt = performance.now() - pd.t, dx = e.clientX - pd.x;
+  if (pd.dragging) {
+    const L = pd.leaf; L.drag = null; L.theta = L.theta; // keep current
+    const flick = Math.abs(dx) / dt > 0.45;
+    if (pd.p > 0.3 || flick) go(spread + (pd.fwd ? 1 : -1));
+  } else if (Math.abs(dx) < 10 && Math.abs(e.clientY - pd.y) < 10) {
+    tap(e.clientX, e.clientY);
+  }
+  pd = null;
+});
+canvas.addEventListener('pointercancel', () => { if (pd && pd.leaf) pd.leaf.drag = null; pd = null; });
+
+function tap(x, y) {
+  ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const live = discs.filter(d => d.pop > 0.6).map(d => d.mesh);
+  const hit = ray.intersectObjects(live, false)[0];
+  if (hit) { playDisc(hit.object.userData.disc); return; }
+  if (spread === 0) { go(1); return; }
+  if (spread === LEAVES) { go(LEAVES - 1); return; }
+  go(spread + (x > innerWidth / 2 ? 1 : -1));
+}
+
+/* ── VIDEO MODAL ──────────────────────────────────────────── */
+const modal = document.getElementById('modal'), mBody = document.getElementById('mBody');
+let activeDisc = null, modalTimer = 0;
+function playDisc(d) {
+  activeDisc = d; d.outTarget = 1; d.spinV = 14;
+  clearTimeout(modalTimer);
+  modalTimer = setTimeout(() => {
+    document.getElementById('mTitle').textContent = d.title; document.getElementById('mSub').textContent = d.sub;
+    document.getElementById('frame').style.setProperty('--ar', d.ar);
+    mBody.innerHTML = d.html(); modal.classList.add('open');
+  }, 750);
+}
+function closeModal() {
+  clearTimeout(modalTimer);
+  modal.classList.remove('open'); setTimeout(() => { if (!modal.classList.contains('open')) mBody.innerHTML = ''; }, 400);
+  if (activeDisc) { activeDisc.outTarget = 0; activeDisc.spinV = 0.35; activeDisc = null; }
+}
+document.getElementById('mClose').onclick = closeModal;
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+/* ── LOOP ─────────────────────────────────────────────────── */
+const clock = new THREE.Clock();
+const tmpV = new THREE.Vector3(), tmpQ = new THREE.Quaternion(), pageQ = new THREE.Quaternion(), outQ = new THREE.Quaternion();
+const yAxis = new THREE.Vector3(0, 1, 0);
+let bookX = -W / 2, rotY = 0.42, rotX = 0.1, camZ = fitClosed;
+const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.05), time = clock.elapsedTime;
+
+  // whole-book pose: closed books sit centred and angled; open book faces you
+  const closedFront = spread === 0, closedBack = spread === LEAVES;
+  bookX = damp(bookX, closedFront ? -W / 2 : closedBack ? W / 2 : 0, 5, dt);
+  rotY = damp(rotY, closedFront ? 0.42 : closedBack ? -0.42 : 0, 4, dt);
+  rotX = damp(rotX, (closedFront || closedBack) ? 0.1 : 0.05, 4, dt);
+  book.position.x = bookX;
+  book.position.y = Math.sin(time * 0.9) * 0.012;
+  tilt.rotation.y = rotY + mouse.x * 0.05;
+  tilt.rotation.x = rotX + mouse.y * 0.035;
+  spine.visible = Math.abs(rotY) > 0.05;
+
+  camZ = damp(camZ, (closedFront || closedBack) ? fitClosed : fitDist, 4, dt);
+  camera.position.set(0, lookY + 0.18, camZ);
+  camera.lookAt(0, lookY, 0);
+  shadow.position.x = bookX * 0.9;
+  shadow.scale.x = damp(shadow.scale.x, (closedFront || closedBack) ? 1.4 : 2.6, 4, dt);
+
+  for (const L of leaves) {
+    const prev = L.theta;
+    if (L.drag != null) L.theta = damp(L.theta, L.drag, 18, dt);
+    else if (L.wait > 0) L.wait -= dt;
+    else L.theta = damp(L.theta, L.target, 6.5, dt);
+    L.z = damp(L.z, L.zTarget, 8, dt);
+    const v = (L.theta - prev) / Math.max(dt, 1e-4);
+    if (Math.abs(v) > 0.05) L.dir = damp(L.dir, Math.sign(v), 10, dt);
+    const moving = L.drag != null || Math.abs(L.theta - prev) > 1e-5 || Math.abs(L.z - L.zDone) > 1e-5 || !L.laid;
+    if (moving) { layoutLeaf(L); L.laid = true; L.zDone = L.z; }
+  }
+
+  // discs ride on their page, pop in when that spread is open
+  for (const d of discs) {
+    const L = leaves[d.leaf];
+    const settled = spread === d.leaf && Math.abs(L.theta - L.target) < 0.03 && L.drag == null;
+    d.pop = damp(d.pop, settled ? 1 : 0, settled ? 7 : 16, dt);
+    d.out = damp(d.out, d.outTarget, 5, dt);
+    const p = onLeaf(L, FX);
+    // page-attached pose (in tilt space → world)
+    tmpV.set(p.x, FY * H, p.z + 0.03 * (1 - d.pop));
+    const nx = -Math.sin(p.phi), nz = Math.cos(p.phi);           // page front normal
+    tmpV.x += nx * 0.014; tmpV.z += nz * 0.014 - 0.014;
+    tilt.updateMatrixWorld();
+    const pageWorld = tmpV.clone().applyMatrix4(tilt.matrixWorld);
+    pageQ.setFromAxisAngle(yAxis, -p.phi); tilt.getWorldQuaternion(tmpQ); pageQ.premultiply(tmpQ);
+    // out pose: floating in front of the camera
+    const outPos = new THREE.Vector3(0, 0, -1.25).applyQuaternion(camera.quaternion).add(camera.position);
+    outQ.copy(camera.quaternion);
+    const e = ease(THREE.MathUtils.clamp(d.out, 0, 1));
+    d.outer.position.lerpVectors(pageWorld, outPos, e);
+    d.outer.quaternion.slerpQuaternions(pageQ, outQ, e);
+    const s = Math.max(0.0001, d.pop) * (1 + e * 0.15);
+    d.outer.scale.setScalar(s);
+    d.outer.visible = d.pop > 0.01 || d.out > 0.01;
+    d.spin.rotation.z -= d.spinV * dt * (0.4 + 0.6 * Math.max(d.pop, e));
+    d.spin.rotation.x = Math.sin(time * 1.3 + d.leaf) * 0.05 * (1 - e);
+  }
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+leaves.forEach(L => { L.theta = L.target = restTheta(L.i, 0); L.z = L.zTarget = restZ(L.i, 0); layoutLeaf(L); });
+syncUI();
+requestAnimationFrame(frame);
+
+// let the page be driven in tests / deep links: #s=1.6
+const fromHash = () => { const m = location.hash.match(/s=([\d.]+)/); if (m) { const t = TABS.find(t => t.label.startsWith(m[1])); if (t) go(t.at); } };
+addEventListener('hashchange', fromHash); fromHash();
+window.__book = { go, get spread() { return spread; }, discs, leaves, playDisc, closeModal, camera, discScreen(i) { const v = discs[i].outer.getWorldPosition(new THREE.Vector3()).project(camera); return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight, pop: discs[i].pop }; } };
+</script>
+</body>
+</html>
