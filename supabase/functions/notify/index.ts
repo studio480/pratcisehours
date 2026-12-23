@@ -42,7 +42,6 @@ export function planForChange(p) {
     } else if (r.kind === "partner") {
       msgs.push({ to: others(by), title: `🤝 New partner from ${by}`, body: r.title + (d.status ? ` · ${d.status}` : ""), url: "/admin/#partners", tag: `partner-${r.id}` });
     } else if (r.kind === "file") {
-      // one notification per folder burst (same tag), so a 10-file upload doesn't buzz 10 times
       msgs.push({ to: others(by), title: `📎 ${by} uploaded to ${d.folder || "General"}`, body: r.title, url: "/admin/#files", tag: `files-${by}-${d.folder || "General"}` });
     }
   }
@@ -132,6 +131,9 @@ if (typeof Deno !== "undefined") {
         msgs = planDigest(data || []);
       } else if (p.type === "test") {
         msgs = [{ to: TEAM, title: "👋 Studio Room is live", body: "Notifications are working.", url: "/admin/", tag: "test" }];
+      } else if (p.type === "credits") {
+        const n = Number(p.count) || 1;
+        msgs = [{ to: TEAM, title: `📝 New credits for ${p.session}`, body: `@${p.added_by} added ${n} ${n > 1 ? "people" : "person"}. Waiting for approval.`, url: "/admin/#credits", tag: `credits-${p.session}` }];
       } else if (p.table === "items") {
         msgs = planForChange(p);
       }
@@ -143,3 +145,4 @@ if (typeof Deno !== "undefined") {
     }
   });
 }
+

@@ -166,6 +166,32 @@ main{padding:32px 28px 80px;min-width:0}
 .pill.ok{background:var(--cobalt);color:#fff}
 
 /* Tasks */
+/* Credits */
+.cr-codes{border:2.5px solid var(--ink);background:var(--paper-2);padding:16px 16px 12px;margin-bottom:26px}
+.cr-codes h3{font-family:'Bagel Fat One',cursive;font-size:20px;margin-bottom:10px}
+.cr-code-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;border-top:1.5px dashed rgba(14,14,18,.25);padding:10px 0}
+.cr-code-row:first-of-type{border-top:none}
+.cr-code-val{font-family:'Space Mono',monospace;font-weight:700;font-size:18px;letter-spacing:.14em;background:var(--paper);border:2px solid var(--ink);padding:5px 10px}
+.cr-code-row.off .cr-code-val{opacity:.4;text-decoration:line-through}
+.cr-code-meta{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.04em;opacity:.7;flex:1;min-width:160px}
+.cr-new{display:grid;grid-template-columns:90px 1fr 150px auto;gap:8px;align-items:end;margin-top:10px}
+.cr-new .field{margin:0}
+.cr-crew-card{border:2.5px solid var(--ink);background:var(--paper);box-shadow:4px 4px 0 var(--ink);margin-bottom:16px}
+.cr-crew-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;padding:10px 14px;border-bottom:2px solid var(--ink);background:var(--paper-2)}
+.cr-crew-top b{font-size:15px}
+.cr-crew-top .meta{font-family:'Space Mono',monospace;font-size:10px;opacity:.65;letter-spacing:.04em}
+.cr-person{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1.5px dashed rgba(14,14,18,.2)}
+.cr-person:first-of-type{border-top:none}
+.cr-person .h{font-weight:700;font-size:15px;flex:1;min-width:0;word-break:break-word}
+.cr-person .h a{color:var(--ink);text-decoration:none}
+.cr-person .h a:hover{color:var(--cobalt)}
+.cr-person .r{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);padding:3px 7px}
+.cr-st{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border:1.5px solid var(--ink)}
+.cr-st.approved{background:var(--cobalt);color:#fff}.cr-st.rejected{background:var(--red);color:#fff}.cr-st.pending{background:var(--yellow)}
+.cr-mini{border:2px solid var(--ink);background:var(--paper);font-family:'Space Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;cursor:pointer}
+.cr-mini.yes{background:var(--cobalt);color:#fff}.cr-mini.no:hover{background:var(--red);color:#fff}.cr-mini.yes:hover{background:var(--cobalt-d)}
+.tab .badge{display:inline-block;min-width:18px;margin-left:6px;padding:1px 5px;background:var(--red);color:#fff;border-radius:9px;font-size:10px;letter-spacing:0;text-align:center}
+@media(max-width:640px){.cr-new{grid-template-columns:1fr 1fr}.cr-person{flex-wrap:wrap}.cr-person .h{flex:1 1 100%}}
 /* Files */
 .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;border:2.5px dashed var(--ink);background:var(--paper-2);padding:26px 16px;margin-bottom:22px;cursor:pointer;transition:background .15s,border-color .15s}
 .drop b{font-family:'Bagel Fat One',cursive;font-size:20px;font-weight:400}
@@ -304,6 +330,7 @@ main{padding:24px 16px 60px}
       <section class="view" id="v-partners"></section>
       <section class="view" id="v-tasks"></section>
       <section class="view" id="v-files"></section>
+      <section class="view" id="v-credits"></section>
     </main>
     <aside class="rail" aria-label="Activity">
       <h3>Activity</h3>
@@ -396,7 +423,7 @@ const BUCKET = 'studio-files';
 const MAX_MB = 50;
 const VIEWS = [
   { id: 'board', label: 'Notice board' }, { id: 'calendar', label: 'Calendar' }, { id: 'brand', label: 'Brand strategy' },
-  { id: 'content', label: 'Content strategy' }, { id: 'partners', label: 'Partners' }, { id: 'tasks', label: 'Tasks' }, { id: 'files', label: 'Files' }
+  { id: 'content', label: 'Content strategy' }, { id: 'partners', label: 'Partners' }, { id: 'tasks', label: 'Tasks' }, { id: 'files', label: 'Files' }, { id: 'credits', label: 'Credits' }
 ];
 const STARTER_BRAND = [
   ['Positioning', 'What PH is in one line, and who it is for.\n\nAn open studio for models, photographers, filmmakers and stylists. No brief. No client. Just practice.'],
@@ -547,6 +574,7 @@ async function enterApp() {
       sb.channel('ph-admin')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'items' }, refresh)
         .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'activity' }, refresh)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'contributions' }, () => loadCredits())
         .subscribe();
     }
     setInterval(renderAll, 60000);
@@ -826,8 +854,8 @@ $('#main').addEventListener('input', e => { if (e.target.id === 'fileSearch') { 
 document.addEventListener('dragleave', e => { if (!e.relatedTarget) { const z = $('#dropZone'); if (z) z.classList.remove('over'); } });
 document.addEventListener('drop', e => { if (currentView() !== 'files' || !state.me) return; e.preventDefault(); const z = $('#dropZone'); if (z) z.classList.remove('over'); if (e.dataTransfer && e.dataTransfer.files.length) uploadFiles(e.dataTransfer.files); });
 
-const VERB = { added: 'added', edited: 'edited', deleted: 'deleted', moved: 'moved', completed: 'ticked off', reopened: 'reopened', uploaded: 'uploaded' };
-const NOUN = { pin: 'a pin', event: 'an event', brand: 'a brand section', content: 'a content idea', partner: 'a partner', task: 'a task', file: 'a file' };
+const VERB = { added: 'added', edited: 'edited', deleted: 'deleted', moved: 'moved', completed: 'ticked off', reopened: 'reopened', uploaded: 'uploaded', approved: 'approved', rejected: 'rejected', created: 'created', paused: 'paused', resumed: 'reopened' };
+const NOUN = { pin: 'a pin', event: 'an event', brand: 'a brand section', content: 'a content idea', partner: 'a partner', task: 'a task', file: 'a file', credit: 'credits', code: 'a session code' };
 function renderFeed() {
   $('#feed').innerHTML = state.activity.length ? state.activity.slice(0, 40).map(a => `<div class="act">${av(a.who, true)}<div><b>${esc(a.who)}</b> ${VERB[a.action] || esc(a.action)} ${NOUN[a.kind] || 'something'}${a.title ? `: <q>${esc(a.title)}</q>` : ''}<span class="when">${ago(a.created_at)}</span></div></div>`).join('')
     : '<p class="empty-note">Nothing yet. Every change anyone makes shows up here.</p>';
@@ -837,9 +865,107 @@ function renderAll() {
   const v = currentView();
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.v === v));
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
-  ({ board: renderBoard, calendar: renderCalendar, brand: renderBrand, content: renderContent, partners: renderPartners, tasks: renderTasks, files: renderFiles })[v]();
+  ({ board: renderBoard, calendar: renderCalendar, brand: renderBrand, content: renderContent, partners: renderPartners, tasks: renderTasks, files: renderFiles, credits: renderCredits })[v]();
+  if (!crState.loaded && !crState.loading && !DEMO) loadCredits();
   renderFeed();
 }
+
+/* ═══ CREDITS (session contributors) ═══ */
+const crState = { codes: [], rows: [], loaded: false, loading: false, filter: 'pending', session: 'All' };
+async function loadCredits() {
+  if (DEMO || !sb) { crState.loaded = true; return; }
+  crState.loading = true;
+  try {
+    const [c, r] = await Promise.all([
+      sb.from('session_codes').select('*').order('created_at', { ascending: false }),
+      sb.from('contributions').select('id,session,crew_id,handle,role,added_by,is_self,project,link,status,reviewed_by,reviewed_at,created_at').order('created_at', { ascending: false }).limit(1000)
+    ]);
+    if (c.error) throw c.error; if (r.error) throw r.error;
+    crState.codes = c.data; crState.rows = r.data; crState.loaded = true;
+  } catch (e) { toast('Credits: ' + (e.message || e)); }
+  crState.loading = false;
+  const pend = crState.rows.filter(x => x.status === 'pending').length;
+  const tab = document.querySelector('.tab[data-v="credits"]');
+  if (tab) tab.innerHTML = 'Credits' + (pend ? `<span class="badge">${pend}</span>` : '');
+  if (currentView() === 'credits') renderCredits();
+}
+const igLink = h => `<a href="https://www.instagram.com/${esc(h)}/" target="_blank" rel="noopener">@${esc(h)}</a>`;
+function renderCredits() {
+  const v = $('#v-credits');
+  if (DEMO) { v.innerHTML = head('Credits.', 'Not available in demo mode.'); return; }
+  if (!crState.loaded) { v.innerHTML = head('Credits.', 'Loading…'); return; }
+  const sessions = [...new Set([...crState.codes.map(c => c.session), ...crState.rows.map(r => r.session)])].sort().reverse();
+  let rows = crState.rows.filter(r => (crState.filter === 'all' || r.status === crState.filter) && (crState.session === 'All' || r.session === crState.session));
+  const crews = []; const idx = {};
+  rows.forEach(r => { if (!(r.crew_id in idx)) { idx[r.crew_id] = crews.length; crews.push([]); } crews[idx[r.crew_id]].push(r); });
+  const count = st => crState.rows.filter(r => r.status === st && (crState.session === 'All' || r.session === crState.session)).length;
+  const now = Date.now();
+  const codeRows = crState.codes.map(c => {
+    const expired = new Date(c.expires_at).getTime() < now; const off = !c.active || expired;
+    return `<div class="cr-code-row ${off ? 'off' : ''}"><span class="cr-code-val">${esc(c.code)}</span>
+      <span class="cr-code-meta">Session ${esc(c.session)}${c.label ? ' · ' + esc(c.label) : ''}<br>${expired ? 'Expired' : (c.active ? 'Works until' : 'Paused · would run until')} ${new Date(c.expires_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}${c.created_by ? ' · made by ' + esc(c.created_by) : ''}</span>
+      <button class="cr-mini" data-cr-copy="${esc(c.code)}">Copy</button>${expired ? '' : `<button class="cr-mini" data-cr-toggle="${esc(c.code)}">${c.active ? 'Pause' : 'Turn on'}</button>`}</div>`;
+  }).join('');
+  const crewCards = crews.map(c => {
+    const first = c[0]; const pend = c.filter(r => r.status === 'pending');
+    const proj = c.find(r => r.project), link = c.find(r => r.link);
+    return `<div class="cr-crew-card"><div class="cr-crew-top"><div><b>Added by ${igLink(first.added_by)}</b> <span class="meta">· session ${esc(first.session)} · ${ago(first.created_at)}</span>
+      ${proj || link ? `<div class="meta">${proj ? esc(proj.project) : ''}${link ? ` · <a href="${esc(link.link)}" target="_blank" rel="noopener">link</a>` : ''}</div>` : ''}</div>
+      ${pend.length > 1 ? `<div style="display:flex;gap:8px"><button class="cr-mini yes" data-cr-set="approved" data-cr-ids="${pend.map(r => r.id).join(',')}">Approve all</button><button class="cr-mini no" data-cr-set="rejected" data-cr-ids="${pend.map(r => r.id).join(',')}">Reject all</button></div>` : ''}</div>
+      ${c.map(r => `<div class="cr-person"><span class="h">${igLink(r.handle)}${r.is_self ? '' : ' <span class="meta" style="font-family:Space Mono,monospace;font-size:10px;opacity:.6">added by @' + esc(r.added_by) + '</span>'}</span><span class="r">${esc(r.role)}</span>
+        <span class="cr-st ${r.status}">${r.status}${r.reviewed_by ? ' · ' + esc(r.reviewed_by) : ''}</span>
+        ${r.status === 'pending' ? `<button class="cr-mini yes" data-cr-set="approved" data-cr-ids="${r.id}">Approve</button><button class="cr-mini no" data-cr-set="rejected" data-cr-ids="${r.id}">Reject</button>`
+          : `<button class="cr-mini" data-cr-set="${r.status === 'approved' ? 'rejected' : 'approved'}" data-cr-ids="${r.id}">${r.status === 'approved' ? 'Take down' : 'Approve'}</button>`}</div>`).join('')}</div>`;
+  }).join('');
+  const nextSession = (() => { const n = sessions.map(Number).filter(x => !isNaN(x)); return n.length ? (Math.max(...n) + 0.1).toFixed(1) : ''; })();
+  v.innerHTML = head('Credits.', 'People add themselves to session pages with the code from the day. Nothing shows on the site until it\u2019s approved here.') +
+    `<div class="cr-codes"><h3>Session codes</h3>${codeRows || '<p class="empty-note">No codes yet.</p>'}
+      <form class="cr-new" id="crNewCode"><div class="field"><label for="crNs">Session</label><input id="crNs" value="${esc(nextSession)}" required maxlength="8"></div>
+      <div class="field"><label for="crNl">Label</label><input id="crNl" placeholder="Venue · Day date" maxlength="60"></div>
+      <div class="field"><label for="crNe">Works until</label><input id="crNe" type="date" required></div>
+      <button class="btn small" type="submit">+ New code</button></form></div>
+    <div class="file-bar"><div class="filters">${[['pending', 'Waiting'], ['approved', 'Approved'], ['rejected', 'Rejected'], ['all', 'All']].map(([k, l]) => `<button class="fb ${crState.filter === k ? 'on' : ''}" data-cr-filter="${k}">${l}${k !== 'all' ? ` <span class="fc">${count(k)}</span>` : ''}</button>`).join('')}</div>
+    <div class="filters">${['All', ...sessions].map(x => `<button class="fb ${crState.session === x ? 'on' : ''}" data-cr-session="${esc(x)}">${x === 'All' ? 'All sessions' : esc(x)}</button>`).join('')}</div></div>` +
+    (crewCards || `<p class="empty-note">${crState.filter === 'pending' ? 'Nothing waiting. New submissions show up here and buzz your phone.' : 'Nothing here.'}</p>`);
+  const e = $('#crNe'); if (e && !e.value) { const d = new Date(Date.now() + 14 * 864e5); e.value = d.toISOString().slice(0, 10); }
+}
+async function setCreditStatus(ids, status) {
+  const rows = crState.rows.filter(r => ids.includes(r.id));
+  const { error } = await sb.from('contributions').update({ status, reviewed_by: state.me, reviewed_at: new Date().toISOString() }).in('id', ids);
+  if (error) throw error;
+  const names = rows.map(r => '@' + r.handle);
+  await api.log(status, { kind: 'credit', title: `${names.slice(0, 3).join(', ')}${names.length > 3 ? ` +${names.length - 3}` : ''} · ${rows[0] ? rows[0].session : ''}` });
+}
+$('#main').addEventListener('click', async e => {
+  const t = e.target;
+  const f = t.closest('[data-cr-filter]'); if (f) { crState.filter = f.dataset.crFilter; renderCredits(); return; }
+  const se = t.closest('[data-cr-session]'); if (se) { crState.session = se.dataset.crSession; renderCredits(); return; }
+  const cp = t.closest('[data-cr-copy]'); if (cp) { try { await navigator.clipboard.writeText(cp.dataset.crCopy); toast('Code copied'); } catch (_) { toast(cp.dataset.crCopy); } return; }
+  const tg = t.closest('[data-cr-toggle]'); if (tg) {
+    const c = crState.codes.find(x => x.code === tg.dataset.crToggle);
+    const { error } = await sb.from('session_codes').update({ active: !c.active }).eq('code', c.code);
+    if (error) { toast('Not saved: ' + error.message); return; }
+    await api.log(c.active ? 'paused' : 'resumed', { kind: 'code', title: c.code }); await loadCredits(); refresh(); return;
+  }
+  const st = t.closest('[data-cr-set]'); if (st) {
+    st.disabled = true;
+    try { await setCreditStatus(st.dataset.crIds.split(','), st.dataset.crSet); toast(st.dataset.crSet === 'approved' ? 'Approved: it\u2019s on the site' : 'Rejected'); }
+    catch (err) { toast('Not saved: ' + (err.message || err)); }
+    await loadCredits(); refresh(); return;
+  }
+});
+$('#main').addEventListener('submit', async e => {
+  if (e.target.id !== 'crNewCode') return;
+  e.preventDefault();
+  const session = $('#crNs').value.trim(), label = $('#crNl').value.trim(), until = $('#crNe').value;
+  if (!session || !until) return;
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const rnd = [...crypto.getRandomValues(new Uint8Array(4))].map(b => A[b % A.length]).join('');
+  const code = 'PH' + session.replace(/\D/g, '').slice(0, 4) + '-' + rnd;
+  const { error } = await sb.from('session_codes').insert({ code, session, label: label || null, expires_at: until + 'T19:59:00Z', created_by: state.me });
+  if (error) { toast('Not saved: ' + error.message); return; }
+  await api.log('created', { kind: 'code', title: `${code} · session ${session}` });
+  toast(`New code: ${code}`); await loadCredits(); refresh();
+});
 
 /* ═══ CLICKS ═══ */
 $('#main').addEventListener('click', e => {

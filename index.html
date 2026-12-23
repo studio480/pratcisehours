@@ -428,6 +428,68 @@ footer{padding:22px 20px;flex-direction:column;align-items:flex-start}
 .r17-credits a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 @media(max-width:400px){.r17-credits{grid-template-columns:1fr}.r17-credits div:nth-child(odd){border-right:none}.r17-credits div:nth-last-child(2){border-bottom:1.5px solid rgba(14,14,18,.2)}}
 .flyer:nth-child(7) .flyer-card{--r:-1.8deg;animation-delay:.48s}
+/* ═══════════ SESSION CREDITS (collective) ═══════════ */
+.cr{max-width:1080px;margin:0 auto 72px;padding:56px 44px 0}
+.cr-head{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end;margin-bottom:28px}
+.cr-head h2{font-family:'Bagel Fat One',cursive;font-size:clamp(34px,5vw,56px);line-height:.95;color:var(--ink)}
+.cr-head h2 em{font-style:normal;color:var(--cobalt)}
+.cr-head p{font-size:15px;line-height:1.75;opacity:.82;max-width:440px}
+.cr-meta{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin:10px 0 0}
+.cr-open{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--cobalt);color:#fff;border:2.5px solid var(--ink);padding:15px 22px;box-shadow:5px 5px 0 var(--ink);cursor:pointer;transition:transform .1s,box-shadow .1s}
+.cr-open:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.cr-open:focus-visible,.cr-btn:focus-visible,.cr-chip:focus-within{outline:3px solid var(--yellow);outline-offset:3px}
+.cr-panel{border:3px solid var(--ink);background:var(--paper);box-shadow:8px 8px 0 var(--ink);padding:26px 24px 24px;margin:0 0 40px;max-width:720px}
+.cr-panel[hidden]{display:none}
+.cr-step-tag{display:inline-block;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:5px 10px;margin-bottom:14px}
+.cr-panel h3{font-family:'Bagel Fat One',cursive;font-size:26px;line-height:1.05;margin-bottom:6px}
+.cr-panel .cr-sub{font-size:14px;line-height:1.6;opacity:.75;margin-bottom:18px}
+.cr-f{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.cr-f>label,.cr-lbl{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.65}
+.cr-in{width:100%;background:var(--paper-2);border:2px solid var(--ink);padding:12px 12px;font:15px 'Space Grotesk',sans-serif;color:var(--ink);border-radius:0}
+.cr-in:focus{outline:none;border-color:var(--cobalt);background:#fff}
+.cr-code{font-family:'Space Mono',monospace;font-size:22px;letter-spacing:.2em;text-transform:uppercase;max-width:280px}
+.cr-at{position:relative}
+.cr-at::before{content:'@';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-weight:700;opacity:.5;pointer-events:none}
+.cr-at .cr-in{padding-left:30px}
+.cr-roles{display:flex;flex-wrap:wrap;gap:8px}
+.cr-chip{position:relative}
+.cr-chip input{position:absolute;opacity:0;pointer-events:none}
+.cr-chip span{display:inline-block;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:9px 12px;border:2px solid var(--ink);background:var(--paper);cursor:pointer}
+.cr-chip input:checked+span{background:var(--cobalt);color:#fff}
+.cr-crew{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.cr-row{display:grid;grid-template-columns:1fr 170px 38px;gap:8px;align-items:center}
+.cr-row select{height:46px}
+.cr-x{width:38px;height:38px;border:2px solid var(--ink);background:var(--paper);font-size:18px;cursor:pointer}
+.cr-x:hover{background:var(--red);color:#fff}
+.cr-btn{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:2.5px solid var(--ink);padding:13px 20px;cursor:pointer;background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--cobalt)}
+.cr-btn:hover{background:var(--cobalt)}
+.cr-btn.ghost{background:var(--paper);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.cr-btn.ghost:hover{background:var(--paper-2)}
+.cr-btn[disabled]{opacity:.5;cursor:wait}
+.cr-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.cr-ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.55;margin:6px 0 16px}
+.cr-ok input{width:18px;height:18px;margin-top:2px;accent-color:var(--cobalt);flex-shrink:0}
+.cr-err{font-family:'Space Mono',monospace;font-size:12px;color:var(--red);line-height:1.5;min-height:1em;margin-top:10px}
+.cr-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cr-done{text-align:left}
+.cr-done .big{font-family:'Bagel Fat One',cursive;font-size:30px;margin-bottom:8px}
+.cr-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.cr-role{border:2.5px solid var(--ink);background:var(--paper);box-shadow:5px 5px 0 var(--ink);padding:16px 16px 14px}
+.cr-role:nth-child(3n+1){transform:rotate(-.6deg)}.cr-role:nth-child(3n+2){transform:rotate(.5deg)}
+.cr-role h4{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;background:var(--cobalt);color:#fff;display:inline-block;padding:4px 9px;margin-bottom:12px}
+.cr-role ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.cr-role a{font-family:'Bagel Fat One',cursive;font-size:19px;color:var(--ink);text-decoration:none;word-break:break-word}
+.cr-role a:hover{color:var(--cobalt)}
+.cr-shoots{margin-top:34px}
+.cr-shoots h4{font-family:'Bagel Fat One',cursive;font-size:24px;margin-bottom:12px}
+.cr-shoot{border-top:1.5px dashed rgba(14,14,18,.3);padding:12px 0;font-size:14.5px;line-height:1.6}
+.cr-shoot b{font-weight:700}
+.cr-shoot a{color:var(--cobalt-d)}
+.cr-empty{border:2.5px dashed var(--ink);padding:22px;font-family:'Space Mono',monospace;font-size:12px;line-height:1.7;opacity:.7}
+.cr-foot{margin-top:18px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.06em;opacity:.6}
+.cr-foot a{color:inherit}
+@media(max-width:860px){.cr{padding:44px 20px 0}.cr-head{grid-template-columns:1fr;gap:10px}.cr-row{grid-template-columns:1fr 130px 38px}}
+@media(max-width:420px){.cr-row{grid-template-columns:1fr 38px}.cr-row select{grid-column:1/2}.cr-row .cr-x{grid-row:1/3;grid-column:2;align-self:center}}
 </style>
 </head>
 <body>
@@ -469,12 +531,62 @@ footer{padding:22px 20px;flex-direction:column;align-items:flex-start}
 
 <a href="#/getinvolved" class="next-banner">
 <div class="next-banner-left">
-<span class="next-banner-tag">Next Session &middot; 1.8</span>
-<span class="next-banner-title">Date &amp; venue coming soon.</span>
-<span class="next-banner-sub">Register now and you'll hear first</span>
+<span class="next-banner-tag">Next Session &middot; 1.9</span>
+<span class="next-banner-title">LVLS, Al Quoz.</span>
+<span class="next-banner-sub">Sun 27 Dec &middot; 3&ndash;6PM</span>
 </div>
 <span class="next-banner-btn">Register interest &rarr;</span>
 </a>
+
+<section class="cr" id="credits-1-9" aria-labelledby="crTitle" data-session="1.9">
+<div class="collab-tag">Session 1.9 &middot; The credits</div>
+<div class="cr-head">
+<div>
+<h2 id="crTitle">Who made <em>1.9.</em></h2>
+<p class="cr-meta">LVLS &middot; Al Quoz &middot; Sun 27 Dec</p>
+</div>
+<div>
+<p>Practise Hours is everyone in the room. Were you at 1.9? Add yourself and the people you made something with, using the code from the day. Names show here once the PH team approves them.</p>
+<button class="cr-open" id="crOpen" type="button" aria-expanded="false" aria-controls="crPanel">+ Add to the credits</button>
+</div>
+</div>
+<div class="cr-panel" id="crPanel" hidden>
+<div id="crStep1">
+<span class="cr-step-tag">Step 1 of 2</span>
+<h3>Got the code?</h3>
+<p class="cr-sub">It was on the sign at the session. Ask the PH team if you missed it.</p>
+<form id="crCodeForm" autocomplete="off">
+<div class="cr-f"><label for="crCode">Session code</label><input class="cr-in cr-code" id="crCode" placeholder="XXXX-XXXX" maxlength="24" autocapitalize="characters" spellcheck="false" required></div>
+<div class="cr-actions"><button class="cr-btn" type="submit" id="crCheck">Continue &rarr;</button></div>
+<div class="cr-err" id="crErr1" role="alert"></div>
+</form>
+</div>
+<div id="crStep2" hidden>
+<span class="cr-step-tag">Step 2 of 2</span>
+<h3>Who was on your shoot?</h3>
+<p class="cr-sub">Start with you, then add the people you made something with.</p>
+<form id="crForm" autocomplete="off">
+<div class="cr-f"><label for="crMe">Your Instagram</label><div class="cr-at"><input class="cr-in" id="crMe" placeholder="yourhandle" maxlength="60" autocapitalize="none" spellcheck="false" required></div></div>
+<div class="cr-f"><span class="cr-lbl">Your role</span><div class="cr-roles" role="radiogroup" aria-label="Your role"><label class="cr-chip"><input type="radio" name="crRole" value="Model"><span>Model</span></label><label class="cr-chip"><input type="radio" name="crRole" value="Photographer"><span>Photographer</span></label><label class="cr-chip"><input type="radio" name="crRole" value="Videographer"><span>Videographer</span></label><label class="cr-chip"><input type="radio" name="crRole" value="Stylist"><span>Stylist</span></label><label class="cr-chip"><input type="radio" name="crRole" value="Hair &amp; MUA"><span>Hair &amp; MUA</span></label><label class="cr-chip"><input type="radio" name="crRole" value="Director"><span>Director</span></label><label class="cr-chip"><input type="radio" name="crRole" value="Creative"><span>Creative</span></label><label class="cr-chip"><input type="radio" name="crRole" value="Assistant"><span>Assistant</span></label><label class="cr-chip"><input type="radio" name="crRole" value="Other"><span>Other</span></label></div></div>
+<div class="cr-f"><span class="cr-lbl">Your crew (optional)</span><div class="cr-crew" id="crCrew"></div>
+<div><button class="cr-btn ghost" type="button" id="crAddRow">+ Add someone</button></div></div>
+<div class="cr-f"><label for="crProject">What did you make? (optional)</label><input class="cr-in" id="crProject" placeholder="e.g. Red room portraits" maxlength="80"></div>
+<div class="cr-f"><label for="crLink">Link to it (optional)</label><input class="cr-in" id="crLink" placeholder="instagram.com/p/…" maxlength="300" inputmode="url" autocapitalize="none" spellcheck="false"></div>
+<div class="cr-hp" aria-hidden="true"><label>Website<input id="crWeb" tabindex="-1" autocomplete="off"></label></div>
+<label class="cr-ok"><input type="checkbox" id="crConsent" required><span>Everyone I'm adding was part of my shoot at this session and is happy to be credited.</span></label>
+<div class="cr-actions"><button class="cr-btn" type="submit" id="crSend">Send for approval</button><button class="cr-btn ghost" type="button" id="crBack">&larr; Back</button></div>
+<div class="cr-err" id="crErr2" role="alert"></div>
+</form>
+</div>
+<div id="crStep3" class="cr-done" hidden>
+<div class="big">Sent. Thank you.</div>
+<p class="cr-sub" id="crDoneMsg">You'll appear here once the PH team approves it, usually within a day.</p>
+<div class="cr-actions"><button class="cr-btn ghost" type="button" id="crAgain">Add another shoot</button></div>
+</div>
+</div>
+<div id="crWall" aria-live="polite"><div class="cr-empty">Credits open after the session. Codes are given out on the day.</div></div>
+<p class="cr-foot">Credited by mistake? <a href="mailto:studio@indiebycinema.com?subject=Remove%20me%20from%20the%201.9%20credits">Email us</a> and we'll take it down.</p>
+</section>
 
 <section class="r17" aria-labelledby="r17Title">
 <div class="collab-tag">Session 1.7 &middot; Done</div>
@@ -1115,6 +1227,76 @@ submitBtn.disabled = false; submitBtn.textContent = orig;
 }
 });
 
+// ── SESSION CREDITS (contributors add themselves with the session code) ──
+(function(){
+const root = document.getElementById('credits-1-9');
+if(!root) return;
+const SESSION = root.dataset.session;
+const SB_URL = 'https://qpvyrqxnpzvcpbjuwqun.supabase.co';
+const SB_KEY = 'sb_publishable_50jJKvjuFm9IiWXZFV6RLA_KxGxGkoK';
+const ROLES = ['Model','Photographer','Videographer','Stylist','Hair & MUA','Director','Creative','Assistant','Other'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let code = '';
+async function call(body){
+  const r = await fetch(SB_URL + '/functions/v1/contribute', { method:'POST', headers:{ 'Content-Type':'application/json', apikey: SB_KEY }, body: JSON.stringify(body) });
+  let d = {}; try { d = await r.json(); } catch(_) {}
+  return d;
+}
+function step(n){ [1,2,3].forEach(i => $('crStep'+i).hidden = i !== n); }
+function addRow(){
+  const box = $('crCrew'); if(box.children.length >= 10) return;
+  const row = document.createElement('div'); row.className = 'cr-row';
+  row.innerHTML = `<div class="cr-at"><input class="cr-in" placeholder="theirhandle" maxlength="60" autocapitalize="none" spellcheck="false" aria-label="Their Instagram"></div>
+    <select class="cr-in" aria-label="Their role"><option value="">Role…</option>${ROLES.map(r => `<option>${esc(r)}</option>`).join('')}</select>
+    <button type="button" class="cr-x" aria-label="Remove">&times;</button>`;
+  row.querySelector('.cr-x').onclick = () => row.remove();
+  box.appendChild(row); row.querySelector('input').focus();
+}
+$('crOpen').onclick = () => { const p = $('crPanel'); p.hidden = !p.hidden; $('crOpen').setAttribute('aria-expanded', String(!p.hidden)); if(!p.hidden){ step(code ? 2 : 1); (code ? $('crMe') : $('crCode')).focus(); } };
+$('crAddRow').onclick = addRow;
+$('crBack').onclick = () => { step(1); $('crCode').focus(); };
+$('crAgain').onclick = () => { $('crForm').reset(); $('crCrew').innerHTML = ''; step(2); $('crMe').focus(); };
+$('crCodeForm').onsubmit = async e => {
+  e.preventDefault(); $('crErr1').textContent = ''; const b = $('crCheck'); b.disabled = true; b.textContent = 'Checking…';
+  try {
+    const d = await call({ action:'check', code: $('crCode').value });
+    if(d.ok && d.session === SESSION){ code = $('crCode').value; step(2); $('crMe').focus(); }
+    else if(d.ok){ $('crErr1').textContent = `That code is for session ${d.session}, not ${SESSION}.`; }
+    else $('crErr1').textContent = d.error || 'That code didn\'t work.';
+  } catch(_) { $('crErr1').textContent = 'Couldn\'t connect. Check your signal and try again.'; }
+  b.disabled = false; b.textContent = 'Continue →';
+};
+$('crForm').onsubmit = async e => {
+  e.preventDefault(); $('crErr2').textContent = '';
+  const role = (root.querySelector('input[name=crRole]:checked') || {}).value;
+  if(!role){ $('crErr2').textContent = 'Pick your role.'; return; }
+  const crew = [...$('crCrew').querySelectorAll('.cr-row')].map(r => ({ handle: r.querySelector('input').value, role: r.querySelector('select').value })).filter(c => c.handle.trim());
+  const missing = crew.find(c => !c.role); if(missing){ $('crErr2').textContent = `Pick a role for @${missing.handle.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^instagram\.com\//i,'').replace(/^@/,'').split(/[/?#]/)[0]}.`; return; }
+  const b = $('crSend'); b.disabled = true; b.textContent = 'Sending…';
+  try {
+    const d = await call({ action:'submit', code, you:{ handle: $('crMe').value, role }, crew, project: $('crProject').value, link: $('crLink').value, website: $('crWeb').value });
+    if(d.ok){ $('crDoneMsg').textContent = d.note || `${d.added} ${d.added === 1 ? 'name' : 'names'} sent. You'll appear here once the PH team approves, usually within a day.`; step(3); }
+    else $('crErr2').textContent = d.error || 'Something went wrong. Try again.';
+  } catch(_) { $('crErr2').textContent = 'Couldn\'t connect. Check your signal and try again.'; }
+  b.disabled = false; b.textContent = 'Send for approval';
+};
+async function loadWall(){
+  try {
+    const q = `select=handle,role,added_by,crew_id,project,link,created_at&session=eq.${encodeURIComponent(SESSION)}&order=created_at.asc`;
+    const r = await fetch(`${SB_URL}/rest/v1/contributions?${q}`, { headers:{ apikey: SB_KEY } });
+    const rows = r.ok ? await r.json() : [];
+    if(!rows.length) return;
+    const ig = h => `<a href="https://www.instagram.com/${esc(h)}/" target="_blank" rel="noopener">@${esc(h)}</a>`;
+    const byRole = ROLES.map(role => [role, [...new Set(rows.filter(x => x.role === role).map(x => x.handle))]]).filter(([,h]) => h.length);
+    const crews = {}; rows.forEach(x => (crews[x.crew_id] ||= []).push(x));
+    const shoots = Object.values(crews).filter(c => c.length > 1 || c[0].project);
+    $('crWall').innerHTML = `<div class="cr-wall">${byRole.map(([role, hs]) => `<div class="cr-role"><h4>${esc(role)}${hs.length > 1 ? 's' : ''}</h4><ul>${hs.map(h => `<li>${ig(h)}</li>`).join('')}</ul></div>`).join('')}</div>` +
+      (shoots.length ? `<div class="cr-shoots"><h4>The shoots.</h4>${shoots.map(c => { const p = c.find(x => x.project) || {}; const l = c.find(x => x.link); return `<div class="cr-shoot">${p.project ? `<b>${esc(p.project)}</b> &middot; ` : ''}${c.map(x => `${esc(x.role)} ${ig(x.handle)}`).join(' &middot; ')}${l ? ` &middot; <a href="${esc(l.link)}" target="_blank" rel="noopener">see it &rarr;</a>` : ''}</div>`; }).join('')}</div>` : '');
+  } catch(_) {}
+}
+loadWall();
+})();
 // ── SESSION 1.7 · SPINNING NUMBER → REEL ──
 // Event photos: add image paths here (e.g. 'media/s17-01.jpg') and they appear under the 1.7 feature.
 const S17_PHOTOS = [];
