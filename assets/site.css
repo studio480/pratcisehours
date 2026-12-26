@@ -272,10 +272,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));border-top:var(--rule);border-left:var(--rule)}
 .logos div{aspect-ratio:1/1;align-content:center;border-right:var(--rule);border-bottom:var(--rule);display:grid;place-items:center;text-align:center;padding:16px;font:600 15px/1.2 var(--f-body);letter-spacing:.01em;position:relative;transition:background .35s,color .35s}
 .logos div img{width:64px;height:64px;border-radius:50%;display:block;margin:0 auto 10px;box-shadow:0 0 0 1px rgba(255,255,255,.25);transition:transform .4s var(--ease)}
-.logos div:hover img{transform:scale(1.08)}
+@media (hover:hover){.logos div:hover img{transform:scale(1.08)}}
 .logos div span{display:block}
 .logos div small{display:block;font:700 9px var(--f-body);letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-top:6px}
-.logos div:hover{background:#fff;color:var(--c-primary)}
+@media (hover:hover){.logos div:hover{background:#fff;color:var(--c-primary)}}
 .wwu-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:clamp(40px,5vw,70px)}
 .wwu-cta p{font:400 clamp(28px,3.4vw,50px)/1 var(--f-display);max-width:16ch}
 @media (max-width:900px){.wwu-head h2,.wwu-head .body{grid-column:1/-1}.services{grid-template-columns:1fr 1fr}.services div{border-right:0!important;padding-left:0!important;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}}

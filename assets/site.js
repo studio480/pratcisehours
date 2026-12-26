@@ -20,21 +20,41 @@
     }
   } else if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
-  const scrollTo = (target) => {
+  const scrollTo = (target, pos) => {
     const el = typeof target === 'string' ? $(target) : target;
     if (!el) return;
-    if (lenis) lenis.scrollTo(el, { offset: -70, duration: 1.4 });
-    else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    // 'center' puts the target ~40% down the screen so what's above it (e.g. the 1.9 title) stays in view
+    const headH = ($('.site-head')?.offsetHeight || 70) + (innerWidth < 700 ? 56 : 24);
+    const off = pos === 'center' ? -(innerHeight * 0.42) : -headH;
+    if (lenis) { lenis.start(); lenis.scrollTo(el, { offset: off, duration: 1.4, force: true }); }
+    else { const y = el.getBoundingClientRect().top + scrollY + off; scrollTo0({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }
+  };
+  const scrollTo0 = (o) => window.scrollTo(o);
+  const closeMenu = () => {
+    if (!document.body.classList.contains('menu-open')) return;
+    document.body.classList.remove('menu-open');
+    $('.menu-btn')?.setAttribute('aria-expanded', 'false');
+    if (lenis) lenis.start();
   };
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href');
     if (id.length < 2 || !$(id)) return;
     e.preventDefault();
-    document.body.classList.remove('menu-open');
+    closeMenu();
     const s = $(id);
     if (s.classList.contains('session') && !s.classList.contains('open')) toggleSession(s, true);
-    scrollTo(s);
+    const tgt = (a.dataset.to && $(a.dataset.to)) || s;
+    // wait a frame so the menu overlay has closed before measuring
+    requestAnimationFrame(() => scrollTo(tgt, a.dataset.pos));
+    if (history.replaceState) history.replaceState(null, '', id);
   }));
+  // arriving with a hash (e.g. from the QR code to /#next)
+  addEventListener('load', () => {
+    const h = location.hash; if (!h || h.length < 2) return;
+    const link = $(`.nav a[href="${h}"]`);
+    const tgt = (link && link.dataset.to && $(link.dataset.to)) || $(h);
+    if (tgt) setTimeout(() => scrollTo(tgt, link && link.dataset.pos), 300);
+  });
 
   /* ── header: hide on scroll down, menu ─────────────────────── */
   const head = $('.site-head');
