@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Session feedback · Practise Hours</title>
+<meta name="description" content="Tell us how the session went. Takes a minute.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3d3ff2">
+<link rel="icon" type="image/png" href="/admin/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  body{background:var(--c-primary);color:#fff;min-height:100svh}
+  .fb{max-width:640px;margin:0 auto;padding:28px var(--pad,22px) 80px}
+  .fb-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:44px}
+  .fb-top a{color:#fff;text-decoration:none}
+  .fb-logo{font:400 22px/0.9 var(--f-display)}
+  .fb-close{font:700 11px var(--f-body);letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+  .fb h1{font:400 clamp(46px,12vw,84px)/.95 var(--f-display);margin:10px 0 14px}
+  .fb .lede{font:500 17px/1.5 var(--f-body);opacity:.9;max-width:34ch}
+  form{display:grid;gap:34px;margin-top:40px}
+  .q{display:grid;gap:12px;border:0;padding:0;margin:0;min-width:0}
+  .q > legend,.q > label{font:700 11px var(--f-body);letter-spacing:.2em;text-transform:uppercase;opacity:.85;padding:0;margin-bottom:12px}
+  .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .scale label,.pill label{position:relative}
+  .scale input,.pill input{position:absolute;opacity:0;pointer-events:none}
+  .scale span{display:grid;place-items:center;aspect-ratio:1;border:1.5px solid rgba(255,255,255,.5);border-radius:16px;font:400 30px var(--f-display);cursor:pointer;transition:.2s}
+  .scale small{display:flex;justify-content:space-between;font:500 12px var(--f-body);opacity:.7;margin-top:2px}
+  .pill{display:flex;flex-wrap:wrap;gap:8px}
+  .pill span{display:inline-block;padding:11px 16px;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;font:600 14px var(--f-body);cursor:pointer;transition:.2s}
+  .scale input:checked+span,.pill input:checked+span{background:#fff;color:var(--c-primary);border-color:#fff}
+  .scale input:focus-visible+span,.pill input:focus-visible+span{outline:2px solid #fff;outline-offset:3px}
+  textarea,input[type=text],input[type=email],select{width:100%;font:500 17px var(--f-body);color:#fff;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.35);border-radius:14px;padding:14px 16px}
+  textarea{min-height:110px;resize:vertical}
+  textarea::placeholder,input::placeholder{color:rgba(255,255,255,.5)}
+  textarea:focus,input:focus,select:focus{outline:none;border-color:#fff;background:rgba(255,255,255,.12)}
+  select option{color:#0e0e12}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .hp{position:absolute;left:-9999px}
+  .send{justify-self:start;background:#fff;color:var(--c-primary);border:0;border-radius:999px;padding:17px 28px;font:700 14px var(--f-body);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+  .send:disabled{opacity:.6}
+  .msg{font:600 14px var(--f-body);min-height:20px}
+  .done{display:none}
+  .done.show{display:block}
+  .done h2{font:400 clamp(40px,10vw,70px)/.95 var(--f-display);margin:30px 0 16px}
+  .done .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .done .links a{color:var(--c-primary);background:#fff;padding:14px 20px;border-radius:999px;font:700 12px var(--f-body);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+  .done .links a.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+  @media (max-width:520px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="fb">
+  <div class="fb-top"><a class="fb-logo" href="/">Practise<br>Hours.</a><a class="fb-close" href="/">practisehours.com</a></div>
+  <section id="ask">
+    <span class="eyebrow" style="opacity:.85">Feedback · <span data-s>1.9</span></span>
+    <h1>How was <span data-s>1.9</span>?</h1>
+    <p class="lede">One minute. It shapes the next session. Everything is optional except the stars.</p>
+    <form id="fb" novalidate>
+      <fieldset class="q"><legend>Overall *</legend>
+        <div class="scale">
+          <label><input type="radio" name="rating" value="1"><span>1</span></label><label><input type="radio" name="rating" value="2"><span>2</span></label><label><input type="radio" name="rating" value="3"><span>3</span></label><label><input type="radio" name="rating" value="4"><span>4</span></label><label><input type="radio" name="rating" value="5"><span>5</span></label>
+        </div><small style="display:flex;justify-content:space-between;font:500 12px var(--f-body);opacity:.7"><span>Not for me</span><span>Loved it</span></small>
+      </fieldset>
+      <fieldset class="q"><legend>Would you come again?</legend>
+        <div class="pill"><label><input type="radio" name="again" value="yes"><span>Yes</span></label><label><input type="radio" name="again" value="maybe"><span>Maybe</span></label><label><input type="radio" name="again" value="no"><span>No</span></label></div>
+      </fieldset>
+      <fieldset class="q"><legend>You came as</legend>
+        <div class="pill">
+          <label><input type="checkbox" name="roles" value="Model"><span>Model</span></label><label><input type="checkbox" name="roles" value="Photographer"><span>Photographer</span></label><label><input type="checkbox" name="roles" value="Filmmaker"><span>Filmmaker</span></label><label><input type="checkbox" name="roles" value="Stylist"><span>Stylist</span></label><label><input type="checkbox" name="roles" value="Hair & MUA"><span>Hair &amp; MUA</span></label><label><input type="checkbox" name="roles" value="Creative director"><span>Creative director</span></label><label><input type="checkbox" name="roles" value="Came to watch"><span>Came to watch</span></label>
+        </div>
+      </fieldset>
+      <div class="q"><label for="best">What worked?</label><textarea id="best" name="best" maxlength="2000" placeholder="A moment, a person, a setup…"></textarea></div>
+      <div class="q"><label for="improve">What should we change?</label><textarea id="improve" name="improve" maxlength="2000" placeholder="Be honest. We read every one."></textarea></div>
+      <div class="q"><label for="idea">An idea for next time</label><textarea id="idea" name="next_idea" maxlength="2000" placeholder="A venue, a theme, a collab…"></textarea></div>
+      <div class="q"><label for="heard">How did you hear about us?</label>
+        <select id="heard" name="heard"><option value="">Choose one</option><option>Instagram</option><option>A friend</option><option>The venue</option><option>WhatsApp</option><option>Been before</option><option>Other</option></select></div>
+      <div class="q"><label>Want a reply? (optional)</label>
+        <div class="two"><input type="text" name="handle" maxlength="60" placeholder="@instagram" autocomplete="off"><input type="email" name="email" maxlength="200" placeholder="email" autocomplete="email"></div></div>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="send" type="submit">Send feedback →</button>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <section class="done" id="done" aria-live="polite">
+    <h2>Thank you.</h2>
+    <p class="lede">That goes straight to the team. See you at the next one.</p>
+    <div class="links"><a href="/#next">Next session</a><a class="ghost" href="/#gallery">Past sessions</a></div>
+  </section>
+</main>
+<script>
+(() => {
+  const SB = { url: 'https://qpvyrqxnpzvcpbjuwqun.supabase.co', key: 'sb_publishable_50jJKvjuFm9IiWXZFV6RLA_KxGxGkoK' };
+  const qp = new URLSearchParams(location.search);
+  const session = ((qp.get('s') || '1.9').match(/[\w. -]{1,20}/) || ['1.9'])[0];
+  document.querySelectorAll('[data-s]').forEach(e => e.textContent = session);
+  document.title = `Session ${session} feedback · Practise Hours`;
+  const f = document.getElementById('fb'), msg = f.querySelector('.msg'), btn = f.querySelector('.send');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = new FormData(f);
+    if (d.get('website')) return;                                 // bot
+    if (!d.get('rating')) { msg.textContent = 'Tap a number for overall first.'; return; }
+    const email = (d.get('email') || '').trim();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Check the email address.'; return; }
+    const row = {
+      session, rating: +d.get('rating'), again: d.get('again') || null, roles: d.getAll('roles'),
+      best: (d.get('best') || '').trim() || null, improve: (d.get('improve') || '').trim() || null,
+      next_idea: (d.get('next_idea') || '').trim() || null, heard: d.get('heard') || null,
+      handle: (d.get('handle') || '').trim().replace(/^@?/, '@').replace(/^@$/, '') || null, email: email || null,
+      user_agent: navigator.userAgent.slice(0, 300)
+    };
+    btn.disabled = true; msg.textContent = 'Sending…';
+    try {
+      const r = await fetch(`${SB.url}/rest/v1/feedback`, { method: 'POST', headers: { apikey: SB.key, Authorization: `Bearer ${SB.key}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) });
+      if (!r.ok) throw new Error(await r.text());
+      // copy to the team inbox (best effort)
+      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({
+        access_key: '190ace1c-0ccb-4f75-a0ea-4c67a6e0c865', subject: `Feedback · ${session} · ${row.rating}/5`, from_name: 'Practise Hours · Feedback',
+        ...(email ? { replyto: email } : {}), session, rating: `${row.rating}/5`, again: row.again || '—', roles: row.roles.join(', ') || '—',
+        worked: row.best || '—', change: row.improve || '—', idea: row.next_idea || '—', heard: row.heard || '—', handle: row.handle || '—', email: email || '—' }) }).catch(() => {});
+      document.getElementById('ask').style.display = 'none';
+      document.getElementById('done').classList.add('show'); scrollTo(0, 0);
+    } catch (err) { msg.textContent = "Couldn't send. Check your connection and try again."; btn.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>

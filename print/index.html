@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Session posters · Practise Hours</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/admin/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+  :root{--c-primary:#3d3ff2;--c-ink:#0e0e12;--c-paper:#fff;--f-display:'Bagel Fat One',system-ui;--f-body:'Space Grotesk',system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0}
+  @page{size:A4;margin:0}
+  body{font-family:var(--f-body);background:#d9d9de;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* on-screen controls */
+  .ctl{position:sticky;top:0;z-index:5;background:var(--c-ink);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:end;font:600 12px var(--f-body)}
+  .ctl label{display:grid;gap:4px;letter-spacing:.08em;text-transform:uppercase;font-size:10px;opacity:.9}
+  .ctl input{font:500 14px var(--f-body);padding:8px 10px;border-radius:8px;border:0;min-width:130px}
+  .ctl button{font:700 12px var(--f-body);letter-spacing:.12em;text-transform:uppercase;padding:11px 18px;border-radius:999px;border:0;background:#fff;color:var(--c-primary);cursor:pointer}
+  .ctl .note{flex-basis:100%;opacity:.7;font-weight:500;letter-spacing:0;text-transform:none}
+  /* A4 sheets */
+  .sheet{width:210mm;height:297mm;margin:16px auto;position:relative;overflow:hidden;padding:18mm 17mm 16mm;display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(0,0,0,.18);page-break-after:always;break-after:page}
+  .sheet:last-of-type{page-break-after:auto;break-after:auto}
+  .white{background:var(--c-paper);color:var(--c-ink)}
+  .blue{background:var(--c-primary);color:#fff}
+  .top{display:flex;justify-content:space-between;align-items:flex-start}
+  .logo{font:400 30px/.86 var(--f-display);color:var(--c-primary)}
+  .blue .logo{color:#fff}
+  .tag{font:700 10.5pt var(--f-body);letter-spacing:.16em;text-transform:uppercase;text-align:right;line-height:1.5}
+  h1{font:400 58pt/.9 var(--f-display);margin-top:11mm;letter-spacing:-.01em}
+  .white h1{color:var(--c-primary)}
+  .sub{font:500 15pt/1.3 var(--f-body);margin-top:5mm;max-width:155mm}
+  .qrwrap{margin:9mm auto 0;width:104mm;padding:6mm;background:#fff;border-radius:7mm;box-shadow:0 0 0 1.2mm var(--c-ink)}
+  .blue .qrwrap{box-shadow:none}
+  .qr svg{display:block;width:100%;height:auto}
+  .url{text-align:center;font:700 12pt var(--f-body);letter-spacing:.06em;margin-top:5mm}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;margin-top:auto;padding-top:7mm;border-top:.5mm solid currentColor}
+  .steps div{font:500 11pt/1.35 var(--f-body)}
+  .steps b{display:block;font:400 24pt/1 var(--f-display);margin-bottom:2.5mm}
+  .white .steps b{color:var(--c-primary)}
+  .code{display:inline-block;margin-top:2.5mm;white-space:nowrap;font:700 12pt var(--f-body);letter-spacing:.16em;padding:2.5mm 4mm;border:.5mm solid currentColor;border-radius:3mm}
+  .foot{display:flex;justify-content:space-between;margin-top:6mm;font:600 9pt var(--f-body);letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+  @media print{body{background:none}.ctl{display:none}.sheet{margin:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<form class="ctl" id="ctl">
+  <label>Session<input name="s" value="1.9"></label>
+  <label>Venue<input name="venue" value="LVLS, Al Quoz"></label>
+  <label>Date<input name="date" value="Sun 27 Dec"></label>
+  <label>Session code<input name="code" value=""></label>
+  <button type="submit">Update</button>
+  <button type="button" onclick="print()">Print / save PDF</button>
+  <span class="note">Set the details, press Update, then Print. Choose A4, no margins, background graphics on. The details save in the link, so you can bookmark it per session.</span>
+</form>
+
+<section class="sheet white" id="credit-sheet">
+  <div class="top"><div class="logo">Practise<br>Hours.</div><div class="tag"><span data-f="s"></span> · <span data-f="venue"></span><br><span data-f="date"></span></div></div>
+  <h1>Were you<br>here?</h1>
+  <p class="sub">Add your credit. Scan, add your handle and role, tag your crew. It goes on the session page once we’ve approved it.</p>
+  <div class="qrwrap"><div class="qr" id="qr-credit"></div></div>
+  <p class="url" id="url-credit"></p>
+  <div class="steps">
+    <div><b>01</b>Scan the code with your camera</div>
+    <div><b>02</b>Add your @ and what you did today<span class="code" id="code-box"></span></div>
+    <div><b>03</b>Tag who you shot with. We approve, it goes live.</div>
+  </div>
+  <div class="foot"><span>practisehours.com</span><span>No brief · No client · Just practice</span></div>
+</section>
+
+<section class="sheet blue" id="feedback-sheet">
+  <div class="top"><div class="logo">Practise<br>Hours.</div><div class="tag"><span data-f="s"></span> · <span data-f="venue"></span><br><span data-f="date"></span></div></div>
+  <h1>How was<br>today?</h1>
+  <p class="sub">One minute of feedback shapes the next session. Tell us what worked, what to change, and where we should go next.</p>
+  <div class="qrwrap"><div class="qr" id="qr-feedback"></div></div>
+  <p class="url" id="url-feedback"></p>
+  <div class="steps">
+    <div><b>01</b>Scan the code with your camera</div>
+    <div><b>02</b>Rate the session and leave a line or two</div>
+    <div><b>03</b>We read every one. See you at the next.</div>
+  </div>
+  <div class="foot"><span>practisehours.com</span><span>Free creative third space</span></div>
+</section>
+
+<script>
+(() => {
+  const qp = new URLSearchParams(location.search), f = document.getElementById('ctl');
+  ['s', 'venue', 'date', 'code'].forEach(k => { if (qp.has(k)) f.elements[k].value = qp.get(k); });
+  const v = k => f.elements[k].value.trim();
+  const qr = (el, text) => {
+    const q = qrcode(0, 'M'); q.addData(text); q.make();
+    el.innerHTML = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+    el.querySelector('svg').setAttribute('role', 'img'); el.querySelector('svg').setAttribute('aria-label', text);
+  };
+  const render = () => {
+    document.querySelectorAll('[data-f]').forEach(e => e.textContent = v(e.dataset.f));
+    const code = v('code').toUpperCase();
+    const creditUrl = 'https://practisehours.com/' + (code ? `?code=${encodeURIComponent(code)}` : '') + '#credit';
+    const fbUrl = `https://practisehours.com/feedback/?s=${encodeURIComponent(v('s'))}`;
+    qr(document.getElementById('qr-credit'), creditUrl); qr(document.getElementById('qr-feedback'), fbUrl);
+    document.getElementById('url-credit').textContent = 'practisehours.com · Add your credit';
+    document.getElementById('url-feedback').textContent = `practisehours.com/feedback/?s=${v('s')}`;
+    const cb = document.getElementById('code-box'); cb.textContent = code ? `Code ${code}` : ''; cb.style.display = code ? 'inline-block' : 'none';
+    document.title = `Session ${v('s')} posters · Practise Hours`;
+  };
+  f.addEventListener('submit', e => { e.preventDefault(); const p = new URLSearchParams(new FormData(f)); history.replaceState(null, '', '?' + p); render(); });
+  render();
+})();
+</script>
+</body>
+</html>

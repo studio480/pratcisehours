@@ -3,5 +3,7 @@ Allow: /
 Disallow: /admin/
 Disallow: /beta/
 Disallow: /v1/
+Disallow: /print/
+Disallow: /feedback/
 
 Sitemap: https://practisehours.com/sitemap.xml

@@ -198,6 +198,13 @@
   const openModal = () => { md.classList.add('open'); md.setAttribute('aria-hidden', 'false'); lenis && lenis.stop(); stepTo(1); setTimeout(() => $('#cr-code').focus(), 300); };
   const closeModal = () => { md.classList.remove('open'); md.setAttribute('aria-hidden', 'true'); lenis && lenis.start(); };
   $$('[data-open-credits]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); openModal(); }));
+  // QR / poster links: /?code=XXXX-XXXX#credit opens the form with the session code filled in and checked
+  { const qp = new URLSearchParams(location.search);
+    if (qp.has('code') || location.hash === '#credit') addEventListener('load', () => setTimeout(() => {
+      openModal();
+      const c = (qp.get('code') || '').trim().toUpperCase();
+      if (c) { $('#cr-code').value = c; $('#cr-check').click(); }
+    }, 600)); }
   $('.md-close', md).onclick = closeModal; md.addEventListener('click', e => { if (e.target === md) closeModal(); });
   const call = async body => {
     const r = await fetch(`${SB.url}/functions/v1/contribute`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
