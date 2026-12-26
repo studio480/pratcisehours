@@ -8,7 +8,7 @@
   --c-primary-ink:#2a2bc4;  /* darker shade for hovers */
   --c-paper:#ffffff;        /* white bands */
   --c-ink:#0e0e12;          /* body text on white */
-  --c-special:#e8432f;      /* special sessions (hike, Build & Bass) */
+  --c-special:#e8643c;      /* special sessions (hike, Build & Bass) */
   --c-muted:rgba(14,14,18,.55);
   --f-display:'Bagel Fat One', 'Arial Black', system-ui, sans-serif;
   --f-body:'Space Grotesk', system-ui, -apple-system, sans-serif;
@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .t-white{background:var(--c-paper);color:var(--c-ink)}
 .t-white .accent,.t-white .num,.t-white h2,.t-white h3{color:var(--c-primary)}
 .t-purple{background:var(--c-primary);color:#fff}
-.t-orange{background:var(--c-special);color:#fff}
+.t-orange{background:var(--c-special);color:#0a0a10;--line:rgba(10,10,16,.22)}
 .t-purple ::selection,.t-orange ::selection{background:#fff;color:var(--c-primary)}
 
 /* ── header ───────────────────────────────────────────────────── */
@@ -88,7 +88,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn:hover .arr{transform:translateX(4px)}
 .t-white .btn.fill{background:var(--c-primary);border-color:var(--c-primary);color:#fff}
 .t-purple .btn.fill,.t-orange .btn.fill{background:#fff;color:var(--c-primary);border-color:#fff}
-.t-orange .btn.fill{color:var(--c-special)}
+.t-orange .btn.fill{background:#0a0a10;color:var(--c-special);border-color:#0a0a10}
 .link-u{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;padding-bottom:2px;transition:background-size .4s var(--ease)}
 .link-u:hover{background-size:0 1.5px;background-position:100% 100%}
 
