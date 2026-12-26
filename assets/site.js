@@ -250,6 +250,30 @@
     btn.disabled = false;
   });
 
+  const ef = $('#enq-form');
+  ef?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('.form-msg', ef); msg.className = 'form-msg';
+    const f = new FormData(ef);
+    const email = (f.get('email') || '').trim();
+    if (!f.get('name') || !f.get('company') || !f.get('message')) { msg.textContent = 'Add your name, business and a few words about it.'; msg.className = 'form-msg err'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Check your email address.'; msg.className = 'form-msg err'; return; }
+    const payload = {
+      access_key: '190ace1c-0ccb-4f75-a0ea-4c67a6e0c865', subject: `New business enquiry: ${f.get('company')}`, from_name: 'Practise Hours · Work with us',
+      replyto: email, name: f.get('name'), business: f.get('company'), email, phone: f.get('phone') || '—',
+      services: f.getAll('services').join(', ') || '—', date: f.get('date') || '—', guests: f.get('guests') || '—',
+      location: f.get('location') || '—', message: f.get('message'), botcheck: !!f.get('botcheck')
+    };
+    const btn = $('button[type=submit]', ef); btn.disabled = true; msg.textContent = 'Sending…';
+    try {
+      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+      const d = await r.json();
+      if (d.success) { ef.reset(); msg.textContent = "Thanks, it's with us. We'll reply by email."; }
+      else throw new Error(d.message);
+    } catch (err) { msg.textContent = "Couldn't send right now. Email studio@practisehours.com instead."; msg.className = 'form-msg err'; }
+    btn.disabled = false;
+  });
+
   // refresh triggers once images settle
   addEventListener('load', () => window.ScrollTrigger && ScrollTrigger.refresh());
 })();

@@ -364,3 +364,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:640px){.logos{grid-template-columns:repeat(3,1fr)}.logos div{aspect-ratio:auto;padding:18px 6px;font-size:12px}.logos div img{width:48px;height:48px;margin-bottom:8px}.logos div small{font-size:7.5px;letter-spacing:.12em}}
 
 .foot-rights{font:500 12px/1.4 var(--f-body);letter-spacing:.04em;opacity:.8;margin:28px 0 0}
+
+/* business enquiry (Work with us) */
+.enq{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;margin-top:clamp(50px,6vw,90px);padding-top:clamp(40px,5vw,70px);border-top:var(--rule)}
+.enq-left{grid-column:1/span 5}
+.enq-title{font:400 clamp(30px,3.6vw,54px)/1.02 var(--f-display);max-width:14ch}
+.enq-left .body{margin-top:20px;max-width:40ch}
+.enq form{grid-column:7/span 6;display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.enq input[type=date]{color-scheme:dark;min-height:44px}
+.t-purple .field input::placeholder,.t-purple .field textarea::placeholder{color:rgba(255,255,255,.55)}
+.t-purple .field input:focus,.t-purple .field textarea:focus{border-color:#fff;border-bottom-width:2.5px}
+.t-purple .chips input:checked+span{background:#fff;border-color:#fff;color:var(--c-primary)}
+.t-purple .chips input:focus-visible+span{outline-color:#fff}
+.t-purple .form-msg.err{color:#fff;background:rgba(14,14,18,.25);padding:6px 10px;border-radius:8px}
+@media (max-width:900px){.enq-left,.enq form{grid-column:1/-1}}
+@media (max-width:560px){.enq form{grid-template-columns:1fr}}
+
+fieldset.field{border:0;padding:0;margin:0;min-width:0}
+fieldset.field legend{padding:0}
+.field .chips label{opacity:1}
