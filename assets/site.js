@@ -1,4 +1,4 @@
-/* PRACTISE HOURS — beta site behaviour */
+/* PRACTISE HOURS — site behaviour */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -216,7 +216,7 @@
     const f = new FormData(gf);
     if (!f.get('name') || !f.get('email')) { msg.textContent = 'Add your name and email.'; msg.className = 'form-msg err'; return; }
     const payload = {
-      access_key: '190ace1c-0ccb-4f75-a0ea-4c67a6e0c865', subject: 'New Practise Hours signup (beta site)', from_name: 'Practise Hours · Get Involved',
+      access_key: '190ace1c-0ccb-4f75-a0ea-4c67a6e0c865', subject: 'New Practise Hours signup (website)', from_name: 'Practise Hours · Get Involved',
       name: f.get('name'), email: f.get('email'), roles: f.getAll('roles').join(', ') || '—', instagram: f.get('instagram') || '—',
       portfolio: f.get('portfolio') || '—', about: f.get('about') || '—', botcheck: !!f.get('botcheck')
     };
