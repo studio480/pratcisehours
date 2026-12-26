@@ -240,7 +240,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .L-simple .tl{grid-column:1/span 6}.L-simple .tr{grid-column:8/span 5}
 .minigrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.5vw,22px)}
 .minigrid .ph:nth-child(3){grid-column:1/-1;width:52%;justify-self:center}
-.scatter{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.scatter{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .scatter .ph:nth-child(odd){margin-top:40px}
 .three{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px;align-items:start}
 @media (max-width:900px){
@@ -414,3 +414,10 @@ fieldset.field legend{padding:0}
 .vid.rot-ccw iframe{position:absolute;left:50%;top:50%;width:64.2857%;height:155.5556%;transform:translate(-50%,-50%) rotate(-90deg)}
 .films.two .film.rot-ccw{grid-column:1/-1}
 .side-film{max-width:300px;margin-top:28px}
+
+/* per-photo credits */
+.ph-cred{position:absolute;left:8px;bottom:8px;font:600 10px/1 var(--f-body);letter-spacing:.06em;color:#fff;background:rgba(14,14,18,.6);backdrop-filter:blur(6px);padding:6px 8px;border-radius:999px;pointer-events:none}
+.ph{position:relative;line-height:0}
+.ph > img{display:block}
+.cr-note{opacity:.6;font-size:.85em;white-space:nowrap}
+.lb-cap a{color:inherit;text-decoration:underline;text-underline-offset:3px}

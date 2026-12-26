@@ -116,16 +116,19 @@
   /* ── lightbox ──────────────────────────────────────────────── */
   const G = window.GALLERIES || {};
   const lb = $('#lightbox'), lbImg = $('.lb-img', lb), lbCount = $('.lb-count', lb), lbCap = $('.lb-cap', lb);
-  let cur = { set: [], i: 0, cap: '' };
+  let cur = { set: [], i: 0, cap: '', by: null };
   const show = () => {
     lbImg.style.opacity = 0;
     const src = cur.set[cur.i];
     const im = new Image(); im.onload = () => { lbImg.src = src; lbImg.style.opacity = 1; }; im.src = src;
-    lbCount.textContent = `${cur.i + 1} / ${cur.set.length}`; lbCap.textContent = cur.cap;
+    lbCount.textContent = `${cur.i + 1} / ${cur.set.length}`;
+    const who = cur.by && cur.by[cur.i];
+    lbCap.textContent = cur.cap;
+    if (who) { const a = document.createElement('a'); a.href = `https://instagram.com/${who}`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = `@${who}`; lbCap.append(' · Photo by ', a); }
   };
   const openLB = (key, i = 0) => {
     const g = G[key]; if (!g) return;
-    cur = { set: g.photos, i, cap: g.title };
+    cur = { set: g.photos, i, cap: g.title, by: g.by };
     lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); lenis && lenis.stop(); show();
   };
   const closeLB = () => { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); lenis && lenis.start(); };
