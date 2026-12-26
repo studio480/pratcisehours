@@ -151,10 +151,14 @@
     e.stopPropagation(); const v = $('video', b.closest('.vid')); v.muted = !v.muted; b.textContent = v.muted ? 'Sound on' : 'Sound off';
     if (!v.muted) { v.currentTime = 0; v.play(); }
   }));
-  $$('.vid[data-iframe]').forEach(box => box.addEventListener('click', () => {
-    if (box.dataset.loaded) return; box.dataset.loaded = 1;
-    box.innerHTML = `<iframe src="${box.dataset.iframe}" allow="autoplay; fullscreen" allowfullscreen title="${box.dataset.title || 'Video'}"></iframe>`;
-  }));
+  $$('.vid[data-iframe]').forEach(box => {
+    const load = () => {
+      if (box.dataset.loaded) return; box.dataset.loaded = 1;
+      box.innerHTML = `<iframe src="${box.dataset.iframe}" allow="autoplay; fullscreen; encrypted-media" allowfullscreen scrolling="no" title="${box.dataset.title || 'Video'}"></iframe>`;
+    };
+    box.addEventListener('click', load);
+    box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); load(); } });
+  });
 
   /* ── countdown to next session ─────────────────────────────── */
   const cd = $('[data-countdown]');
