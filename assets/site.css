@@ -408,3 +408,9 @@ fieldset.field legend{padding:0}
 .films.multi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;max-width:1000px}
 .films.multi .film{margin-bottom:0}
 @media (max-width:560px){.films .play span{font-size:10px;padding:9px 12px;letter-spacing:.12em}}
+
+/* reel turned 90° anticlockwise: landscape tile, portrait player rotated inside it */
+.vid.rot-ccw{aspect-ratio:14/9}
+.vid.rot-ccw iframe{position:absolute;left:50%;top:50%;width:64.2857%;height:155.5556%;transform:translate(-50%,-50%) rotate(-90deg)}
+.films.two .film.rot-ccw{grid-column:1/-1}
+.side-film{max-width:300px;margin-top:28px}
