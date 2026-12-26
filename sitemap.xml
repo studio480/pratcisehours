@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://practisehours.com/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://practisehours.com/media/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://practisehours.com/media/s18/08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://practisehours.com/media/hike/03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://practisehours.com/media/s16/01.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://practisehours.com/book/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+</urlset>

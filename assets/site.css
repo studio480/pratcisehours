@@ -362,3 +362,5 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 
 @media (max-width:640px){.logos{grid-template-columns:repeat(3,1fr)}.logos div{aspect-ratio:auto;padding:18px 6px;font-size:12px}.logos div img{width:48px;height:48px;margin-bottom:8px}.logos div small{font-size:7.5px;letter-spacing:.12em}}
+
+.foot-rights{font:500 12px/1.4 var(--f-body);letter-spacing:.04em;opacity:.8;margin:28px 0 0}
